@@ -1,0 +1,3042 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://manalboussad.github.io/aeroonto/aeroonto_infere#"
+     xml:base="https://manalboussad.github.io/aeroonto/aeroonto_infere"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+     xmlns:aeroonto="https://manalboussad.github.io/aeroonto/aeroonto#">
+    <owl:Ontology rdf:about="https://manalboussad.github.io/aeroonto/aeroonto_infere">
+        <rdfs:comment xml:lang="fr">AeroOnto représente formellement les connaissances du domaine aéroportuaire (vols, aéroports, terminaux, portes d&apos;embarquement, compagnies aériennes, avions, passagers, billets, bagages, employés, villes et pays) afin de permettre l&apos;interrogation, le raisonnement et le partage interopérable de ces données sur le Web sémantique.</rdfs:comment>
+        <rdfs:comment>Auteur : BOUSSAD Manal</rdfs:comment>
+        <rdfs:comment>Auteur : MEZIANI Melissa</rdfs:comment>
+        <rdfs:label xml:lang="fr">AeroOnto - Ontologie du domaine aéroportuaire</rdfs:label>
+        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled -->
+
+    <owl:AnnotationProperty rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aEnregistre -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aEnregistre">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#enregistrePar"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourAeroport -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourAeroport">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#contient"/>
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourAgent -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourAgent">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#travailleA"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourBillet -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourBillet">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#concerneVol"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourEquipage -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourEquipage">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourHotesseSteward -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourHotesseSteward">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourEquipage"/>
+        <rdfs:subPropertyOf>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe"/>
+            </rdf:Description>
+        </rdfs:subPropertyOf>
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#sertSurVol"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourPassager -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourPassager">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#voyageSur"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourRessortissant -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourRessortissant">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#nationalite"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourStatut -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourStatut">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estStatutDe"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aPourVille -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aPourVille">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#contient"/>
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aeroportArrivee -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aeroportArrivee">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estAeroportArriveeDe"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#aeroportDepart -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#aeroportDepart">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estAeroportDepartDe"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#appartientACompagnie -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#appartientACompagnie">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#possedeAvion"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#appartientAPassager -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#appartientAPassager">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#possedeBagage"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#assureVol -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#assureVol">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe"/>
+        <rdfs:subPropertyOf>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourEquipage"/>
+            </rdf:Description>
+        </rdfs:subPropertyOf>
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#pilotePar"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#concerneVol -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#concerneVol">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#contient -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#contient">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#emploie -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#emploie">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#employePar"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#employePar -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#employePar">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#enConflitAvec -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#enConflitAvec">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#enConflitAvec"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#enregistrePar -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#enregistrePar">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#enregistreSur -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#enregistreSur">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#transporteBagage"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estAeroportArriveeDe -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estAeroportArriveeDe"/>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estAeroportDepartDe -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estAeroportDepartDe"/>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estAttribueeA -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estAttribueeA">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#porteAttribuee"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estDansPays -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans"/>
+        <rdfs:subPropertyOf>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#contient"/>
+            </rdf:Description>
+        </rdfs:subPropertyOf>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estDansVille -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans"/>
+        <rdfs:subPropertyOf>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#contient"/>
+            </rdf:Description>
+        </rdfs:subPropertyOf>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estDetenuPar -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estDetenuPar">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#possedeBillet"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estPaysOrigineDe -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estPaysOrigineDe">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#paysOrigine"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estStatutDe -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estStatutDe"/>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#estUtilisePour -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#estUtilisePour">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#utiliseAvion"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe"/>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nationalite -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nationalite">
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#opere -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#opere">
+        <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#operePar"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#operePar -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#operePar">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#paysOrigine -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#paysOrigine">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#pilotePar -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#pilotePar">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourEquipage"/>
+        <rdfs:subPropertyOf>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe"/>
+            </rdf:Description>
+        </rdfs:subPropertyOf>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#porteAttribuee -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#porteAttribuee">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#possedeAvion -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#possedeAvion"/>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#possedeBagage -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#possedeBagage">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#possedeBillet -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#possedeBillet">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#sertSurVol -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#sertSurVol">
+        <rdfs:subPropertyOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#faitPartieEquipageDe"/>
+        <rdfs:subPropertyOf>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourEquipage"/>
+            </rdf:Description>
+        </rdfs:subPropertyOf>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#transporteBagage -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#transporteBagage"/>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#travailleA -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#travailleA">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#utiliseAvion -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#utiliseAvion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#voyageSur -->
+
+    <owl:ObjectProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#voyageSur">
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <rdfs:range rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#possedeBillet"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#concerneVol"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#capacite -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#capacite">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#classeVoyage -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#classeVoyage">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>Affaires</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>Economique</rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#codeIATA -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#codeIATA">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#codeISO -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#codeISO">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#codeOACI -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#codeOACI">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#dateHeureArrivee -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#dateHeureArrivee">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#dateHeureDepart -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#dateHeureDepart">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#immatriculation -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#immatriculation">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#matricule -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#matricule">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#modele -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#modele">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nom -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nom">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nomAeroport -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nomAeroport">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nomCompagnie -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nomCompagnie">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nomPays -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nomPays">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nomTerminal -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nomTerminal">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#nomVille -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#nomVille">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#numeroBillet -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#numeroBillet">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#numeroEtiquette -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#numeroEtiquette">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#numeroLicence -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#numeroLicence">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#numeroPasseport -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#numeroPasseport">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#numeroPorte -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#numeroPorte">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#numeroVol -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#numeroVol">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#poids -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#poids">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#prenom -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#prenom">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#retardMinutes -->
+
+    <owl:DatatypeProperty rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#retardMinutes">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://dbpedia.org/ontology/Airline -->
+
+    <owl:Class rdf:about="http://dbpedia.org/ontology/Airline">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="http://dbpedia.org/ontology/Airport"/>
+        <owl:disjointWith rdf:resource="http://dbpedia.org/ontology/City"/>
+        <owl:disjointWith rdf:resource="http://dbpedia.org/ontology/Country"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+    </owl:Class>
+    
+
+
+    <!-- http://dbpedia.org/ontology/Airport -->
+
+    <owl:Class rdf:about="http://dbpedia.org/ontology/Airport">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="http://dbpedia.org/ontology/City"/>
+        <owl:disjointWith rdf:resource="http://dbpedia.org/ontology/Country"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+    </owl:Class>
+    
+
+
+    <!-- http://dbpedia.org/ontology/City -->
+
+    <owl:Class rdf:about="http://dbpedia.org/ontology/City">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="http://dbpedia.org/ontology/Country"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+    </owl:Class>
+    
+
+
+    <!-- http://dbpedia.org/ontology/Country -->
+
+    <owl:Class rdf:about="http://dbpedia.org/ontology/Country">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Aeroport -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#codeIATA"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Infrastructure où les avions décollent et atterrissent, identifiée par un code IATA et un code OACI.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Aéroport</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#travailleA"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Employé qui, dans un terminal, enregistre les passagers et leurs bagages.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Agent d&apos;enregistrement</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Avion -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#appartientACompagnie"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#capacite"/>
+                <owl:someValuesFrom>
+                    <rdfs:Datatype>
+                        <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                        <owl:withRestrictions rdf:parseType="Collection">
+                            <rdf:Description>
+                                <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:minInclusive>
+                            </rdf:Description>
+                            <rdf:Description>
+                                <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">853</xsd:maxInclusive>
+                            </rdf:Description>
+                        </owl:withRestrictions>
+                    </rdfs:Datatype>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Appareil appartenant à une compagnie aérienne et utilisé pour effectuer des vols.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Avion</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Bagage -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Bagage">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#appartientAPassager"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#enregistrePar"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#enregistreSur"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#poids"/>
+                <owl:someValuesFrom>
+                    <rdfs:Datatype>
+                        <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                        <owl:withRestrictions rdf:parseType="Collection">
+                            <rdf:Description>
+                                <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0</xsd:minExclusive>
+                            </rdf:Description>
+                            <rdf:Description>
+                                <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32</xsd:maxInclusive>
+                            </rdf:Description>
+                        </owl:withRestrictions>
+                    </rdfs:Datatype>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Bien d&apos;un passager, enregistré par un agent et transporté en soute sur un vol.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Bagage</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Billet -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#concerneVol"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#classeVoyage"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Titre de transport qui donne à un passager le droit de voyager sur un vol précis.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Billet</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#classeVoyage"/>
+                        <owl:hasValue>Affaires</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Billet dont la classe de voyage est « Affaires ».</rdfs:comment>
+        <rdfs:label xml:lang="fr">Billet affaires</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#classeVoyage"/>
+                        <owl:hasValue>Economique</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Billet dont la classe de voyage est « Economique ».</rdfs:comment>
+        <rdfs:label xml:lang="fr">Billet économique</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#paysOrigine"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#codeIATA"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Entreprise qui exploite des avions, emploie du personnel et opère des vols.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Compagnie aérienne</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Employe -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Employe">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#employePar"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#matricule"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Personne qui travaille pour une compagnie aérienne, identifiée par un matricule.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Employé</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#sertSurVol"/>
+                <owl:allValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Employé chargé, à bord, de la sécurité et du service des passagers (personnel navigant commercial).</rdfs:comment>
+        <rdfs:label xml:lang="fr">Hôtesse / Steward</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure">
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Installation physique d&apos;un aéroport.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Infrastructure</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Passager -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#possedeBillet"/>
+                        <owl:someValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Personne qui possède au moins un billet.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Passager</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pays -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pays">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#codeISO"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Territoire souverain où se situent des villes, d&apos;où viennent les compagnies et dont les personnes ont la nationalité.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Pays</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Personne -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Personne">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#nationalite"/>
+                <owl:allValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Être humain impliqué dans un vol, comme passager ou comme employé.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Personne</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#assureVol"/>
+                <owl:allValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#numeroLicence"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Employé chargé de piloter l&apos;avion pendant un vol.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Pilote</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans"/>
+                <owl:someValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Point d&apos;accès d&apos;un terminal par lequel les passagers rejoignent l&apos;avion.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Porte d&apos;embarquement</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#StatutVol -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AlHeure"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Annule"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Programme"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Retarde"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Ensemble fermé des états possibles d&apos;un vol.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Statut de vol</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Terminal -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Terminal">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estSitueDans"/>
+                <owl:someValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Bâtiment d&apos;un aéroport où les passagers sont accueillis, enregistrés et dirigés vers les portes.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Terminal</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Ville -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Ville">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Agglomération où se trouve un aéroport, située dans un pays.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Ville</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Vol -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+                    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourHotesseSteward"/>
+                <owl:allValuesFrom rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#pilotePar"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourStatut"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aeroportArrivee"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aeroportDepart"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#operePar"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#utiliseAvion"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="fr">Déplacement aérien identifié par un numéro, entre un aéroport de départ et un aéroport d&apos;arrivée, à une date donnée.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Vol</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#VolInternational -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <owl:disjointWith rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <rdfs:comment xml:lang="fr">Vol dont les aéroports de départ et d&apos;arrivée sont situés dans deux pays différents.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Vol international</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#VolNational -->
+
+    <owl:Class rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#VolNational">
+        <rdfs:subClassOf rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdfs:comment xml:lang="fr">Vol dont les aéroports de départ et d&apos;arrivée sont situés dans le même pays.</rdfs:comment>
+        <rdfs:label xml:lang="fr">Vol national</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#ALG -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+        <aeroonto:estAeroportDepartDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:estAeroportDepartDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:estAeroportDepartDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:estDansVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:codeIATA>ALG</aeroonto:codeIATA>
+        <aeroonto:codeOACI>DAAG</aeroonto:codeOACI>
+        <aeroonto:nomAeroport>Aéroport d&apos;Alger Houari-Boumediene</aeroonto:nomAeroport>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:nomTerminal>Terminal 1</aeroonto:nomTerminal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        <aeroonto:aPourAgent rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif"/>
+        <aeroonto:aPourAgent rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:nomTerminal>Terminal 2</aeroonto:nomTerminal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:aEnregistre rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_001"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:travailleA rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+        <aeroonto:matricule>AH-A-031</aeroonto:matricule>
+        <aeroonto:nom>Cherif</aeroonto:nom>
+        <aeroonto:prenom>Karim</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:aEnregistre rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_002"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:travailleA rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+        <aeroonto:matricule>TK-A-231</aeroonto:matricule>
+        <aeroonto:nom>Ozturk</aeroonto:nom>
+        <aeroonto:prenom>Deniz</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airline"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi"/>
+        <aeroonto:opere rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:opere rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:paysOrigine rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:possedeAvion rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH01"/>
+        <aeroonto:possedeAvion rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH02"/>
+        <aeroonto:codeIATA>AH</aeroonto:codeIATA>
+        <aeroonto:nomCompagnie>Air Algérie</aeroonto:nomCompagnie>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#AirFrance -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AirFrance">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airline"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <aeroonto:paysOrigine rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#France"/>
+        <aeroonto:codeIATA>AF</aeroonto:codeIATA>
+        <aeroonto:nomCompagnie>Air France</aeroonto:nomCompagnie>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#AlHeure -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AlHeure">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <aeroonto:estStatutDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Alger -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Alger">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/City"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <aeroonto:aPourAeroport rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+        <aeroonto:estDansPays rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:nomVille>Alger</aeroonto:nomVille>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Algerie -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Algerie">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Country"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Melissa"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi"/>
+        <aeroonto:aPourVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:aPourVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Oran"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ORN"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Oran"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+        <aeroonto:estPaysOrigineDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:codeISO>DZ</aeroonto:codeISO>
+        <aeroonto:nomPays>Algérie</aeroonto:nomPays>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Annule -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Annule">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH01 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH01">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <aeroonto:appartientACompagnie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:estUtilisePour rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:capacite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">162</aeroonto:capacite>
+        <aeroonto:immatriculation>7T-XAA</aeroonto:immatriculation>
+        <aeroonto:modele>Boeing 737-800</aeroonto:modele>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH02 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH02">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <aeroonto:appartientACompagnie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:estUtilisePour rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:capacite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">265</aeroonto:capacite>
+        <aeroonto:immatriculation>7T-XAB</aeroonto:immatriculation>
+        <aeroonto:modele>Airbus A330-200</aeroonto:modele>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Avion_TK01 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion_TK01">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+        <aeroonto:appartientACompagnie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:estUtilisePour rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:capacite rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">182</aeroonto:capacite>
+        <aeroonto:immatriculation>TC-XAA</aeroonto:immatriculation>
+        <aeroonto:modele>Airbus A321neo</aeroonto:modele>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Bagage_001 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_001">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <aeroonto:appartientAPassager rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal"/>
+        <aeroonto:enregistrePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif"/>
+        <aeroonto:enregistreSur rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:numeroEtiquette>AH-457812</aeroonto:numeroEtiquette>
+        <aeroonto:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">21.5</aeroonto:poids>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Bagage_002 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_002">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+        <aeroonto:appartientAPassager rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine"/>
+        <aeroonto:enregistrePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk"/>
+        <aeroonto:enregistreSur rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:numeroEtiquette>TK-783245</aeroonto:numeroEtiquette>
+        <aeroonto:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</aeroonto:poids>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Billet_001 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet_001">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <aeroonto:concerneVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:estDetenuPar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal"/>
+        <aeroonto:classeVoyage>Economique</aeroonto:classeVoyage>
+        <aeroonto:numeroBillet>TKT-2026-001</aeroonto:numeroBillet>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Billet_002 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet_002">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletEconomique"/>
+        <aeroonto:concerneVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:estDetenuPar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Melissa"/>
+        <aeroonto:classeVoyage>Economique</aeroonto:classeVoyage>
+        <aeroonto:numeroBillet>TKT-2026-002</aeroonto:numeroBillet>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Billet_003 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet_003">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#BilletAffaires"/>
+        <aeroonto:concerneVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:estDetenuPar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine"/>
+        <aeroonto:classeVoyage>Affaires</aeroonto:classeVoyage>
+        <aeroonto:numeroBillet>TKT-2026-003</aeroonto:numeroBillet>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#CDG -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#CDG">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <aeroonto:estAeroportArriveeDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:estDansVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Paris"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#France"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Paris"/>
+        <aeroonto:codeIATA>CDG</aeroonto:codeIATA>
+        <aeroonto:codeOACI>LFPG</aeroonto:codeOACI>
+        <aeroonto:nomAeroport>Aéroport Paris-Charles-de-Gaulle</aeroonto:nomAeroport>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#France -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#France">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Country"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <aeroonto:aPourVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Paris"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CDG"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Paris"/>
+        <aeroonto:estPaysOrigineDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirFrance"/>
+        <aeroonto:codeISO>FR</aeroonto:codeISO>
+        <aeroonto:nomPays>France</aeroonto:nomPays>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:sertSurVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:matricule>AH-C-021</aeroonto:matricule>
+        <aeroonto:nom>Lounis</aeroonto:nom>
+        <aeroonto:prenom>Sonia</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:sertSurVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:matricule>TK-C-221</aeroonto:matricule>
+        <aeroonto:nom>Yilmaz</aeroonto:nom>
+        <aeroonto:prenom>Can</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#IST -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#IST">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <aeroonto:estAeroportArriveeDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:estDansVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:codeIATA>IST</aeroonto:codeIATA>
+        <aeroonto:codeOACI>LTFM</aeroonto:codeOACI>
+        <aeroonto:nomAeroport>Aéroport d&apos;Istanbul</aeroonto:nomAeroport>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Istanbul -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/City"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <aeroonto:aPourAeroport rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#IST"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#IST"/>
+        <aeroonto:estDansPays rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:nomVille>Istanbul</aeroonto:nomVille>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#ORN -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ORN">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <aeroonto:estAeroportArriveeDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:estDansVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Oran"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Oran"/>
+        <aeroonto:codeIATA>ORN</aeroonto:codeIATA>
+        <aeroonto:codeOACI>DAOO</aeroonto:codeOACI>
+        <aeroonto:nomAeroport>Aéroport d&apos;Oran Ahmed Ben Bella</aeroonto:nomAeroport>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Oran -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Oran">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/City"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <aeroonto:aPourAeroport rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ORN"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ORN"/>
+        <aeroonto:estDansPays rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:nomVille>Oran</aeroonto:nomVille>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Paris -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Paris">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/City"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+        <aeroonto:aPourAeroport rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CDG"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CDG"/>
+        <aeroonto:estDansPays rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#France"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#France"/>
+        <aeroonto:nomVille>Paris</aeroonto:nomVille>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:possedeBagage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_002"/>
+        <aeroonto:possedeBillet rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet_003"/>
+        <aeroonto:voyageSur rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:nom>Ouali</aeroonto:nom>
+        <aeroonto:numeroPasseport>A87654321</aeroonto:numeroPasseport>
+        <aeroonto:prenom>Amine</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:possedeBagage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_001"/>
+        <aeroonto:possedeBillet rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet_001"/>
+        <aeroonto:voyageSur rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:nom>Boussad</aeroonto:nom>
+        <aeroonto:numeroPasseport>A12345678</aeroonto:numeroPasseport>
+        <aeroonto:prenom>Manal</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Passager_Melissa -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Melissa">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:possedeBillet rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet_002"/>
+        <aeroonto:voyageSur rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:nom>Meziani</aeroonto:nom>
+        <aeroonto:prenom>Melissa</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <aeroonto:assureVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:matricule>AH-P-001</aeroonto:matricule>
+        <aeroonto:nom>Benali</aeroonto:nom>
+        <aeroonto:numeroLicence>LIC-DZ-0457</aeroonto:numeroLicence>
+        <aeroonto:prenom>Yacine</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <aeroonto:assureVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:matricule>TK-P-102</aeroonto:matricule>
+        <aeroonto:nom>Demir</aeroonto:nom>
+        <aeroonto:numeroLicence>LIC-TR-1187</aeroonto:numeroLicence>
+        <aeroonto:prenom>Elif</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <aeroonto:assureVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:matricule>AH-P-002</aeroonto:matricule>
+        <aeroonto:nom>Haddad</aeroonto:nom>
+        <aeroonto:numeroLicence>LIC-DZ-0512</aeroonto:numeroLicence>
+        <aeroonto:prenom>Nadia</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <aeroonto:assureVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:matricule>TK-P-101</aeroonto:matricule>
+        <aeroonto:nom>Kaya</aeroonto:nom>
+        <aeroonto:numeroLicence>LIC-TR-1120</aeroonto:numeroLicence>
+        <aeroonto:prenom>Emre</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <aeroonto:assureVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:matricule>AH-P-003</aeroonto:matricule>
+        <aeroonto:nom>Mebarki</aeroonto:nom>
+        <aeroonto:numeroLicence>LIC-DZ-0603</aeroonto:numeroLicence>
+        <aeroonto:prenom>Rachid</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Employe"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        <aeroonto:assureVol rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:employePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:faitPartieEquipageDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:nationalite rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:matricule>AH-P-004</aeroonto:matricule>
+        <aeroonto:nom>Saidi</aeroonto:nom>
+        <aeroonto:numeroLicence>LIC-DZ-0688</aeroonto:numeroLicence>
+        <aeroonto:prenom>Lina</aeroonto:prenom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <aeroonto:estAttribueeA rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:numeroPorte>A1</aeroonto:numeroPorte>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+        <aeroonto:estAttribueeA rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:estAttribueeA rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+        <aeroonto:estSitueDans rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+        <aeroonto:numeroPorte>B2</aeroonto:numeroPorte>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Programme -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Programme">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <aeroonto:estStatutDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Retarde -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Retarde">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+        <aeroonto:estStatutDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Airline"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir"/>
+        <aeroonto:emploie rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya"/>
+        <aeroonto:opere rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:paysOrigine rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+        <aeroonto:possedeAvion rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion_TK01"/>
+        <aeroonto:codeIATA>TK</aeroonto:codeIATA>
+        <aeroonto:nomCompagnie>Turkish Airlines</aeroonto:nomCompagnie>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Turquie -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Turquie">
+        <rdf:type rdf:resource="http://dbpedia.org/ontology/Country"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir"/>
+        <aeroonto:aPourRessortissant rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya"/>
+        <aeroonto:aPourVille rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#IST"/>
+        <aeroonto:contient rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul"/>
+        <aeroonto:estPaysOrigineDe rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:codeISO>TR</aeroonto:codeISO>
+        <aeroonto:nomPays>Turquie</aeroonto:nomPays>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <aeroonto:aPourBillet rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet_001"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi"/>
+        <aeroonto:aPourHotesseSteward rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis"/>
+        <aeroonto:aPourPassager rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal"/>
+        <aeroonto:aPourStatut rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Retarde"/>
+        <aeroonto:aeroportArrivee rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CDG"/>
+        <aeroonto:aeroportDepart rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:enConflitAvec rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        <aeroonto:operePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:pilotePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki"/>
+        <aeroonto:pilotePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi"/>
+        <aeroonto:porteAttribuee rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+        <aeroonto:transporteBagage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_001"/>
+        <aeroonto:utiliseAvion rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH02"/>
+        <aeroonto:dateHeureArrivee rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T13:00:00</aeroonto:dateHeureArrivee>
+        <aeroonto:dateHeureDepart rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T10:30:00</aeroonto:dateHeureDepart>
+        <aeroonto:numeroVol>AH1006</aeroonto:numeroVol>
+        <aeroonto:retardMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</aeroonto:retardMinutes>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+        <aeroonto:aPourBillet rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet_002"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad"/>
+        <aeroonto:aPourPassager rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Melissa"/>
+        <aeroonto:aPourStatut rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AlHeure"/>
+        <aeroonto:aeroportArrivee rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ORN"/>
+        <aeroonto:aeroportDepart rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:operePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+        <aeroonto:pilotePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali"/>
+        <aeroonto:pilotePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad"/>
+        <aeroonto:porteAttribuee rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1"/>
+        <aeroonto:utiliseAvion rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH01"/>
+        <aeroonto:dateHeureArrivee rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T09:00:00</aeroonto:dateHeureArrivee>
+        <aeroonto:dateHeureDepart rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T08:00:00</aeroonto:dateHeureDepart>
+        <aeroonto:numeroVol>AH1020</aeroonto:numeroVol>
+        <aeroonto:retardMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</aeroonto:retardMinutes>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654 -->
+
+    <owl:NamedIndividual rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654">
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        <rdf:type rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+        <aeroonto:aPourBillet rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Billet_003"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir"/>
+        <aeroonto:aPourEquipage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya"/>
+        <aeroonto:aPourHotesseSteward rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz"/>
+        <aeroonto:aPourPassager rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine"/>
+        <aeroonto:aPourStatut rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Programme"/>
+        <aeroonto:aeroportArrivee rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#IST"/>
+        <aeroonto:aeroportDepart rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+        <aeroonto:enConflitAvec rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+        <aeroonto:operePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+        <aeroonto:pilotePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir"/>
+        <aeroonto:pilotePar rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya"/>
+        <aeroonto:porteAttribuee rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+        <aeroonto:transporteBagage rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_002"/>
+        <aeroonto:utiliseAvion rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Avion_TK01"/>
+        <aeroonto:dateHeureArrivee rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T15:30:00</aeroonto:dateHeureArrivee>
+        <aeroonto:dateHeureDepart rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T10:30:00</aeroonto:dateHeureDepart>
+        <aeroonto:numeroVol>TK654</aeroonto:numeroVol>
+        <aeroonto:retardMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</aeroonto:retardMinutes>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#retardMinutes"/>
+                <owl:someValuesFrom>
+                    <rdfs:Datatype>
+                        <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                        <owl:withRestrictions rdf:parseType="Collection">
+                            <rdf:Description>
+                                <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</xsd:minExclusive>
+                            </rdf:Description>
+                        </owl:withRestrictions>
+                    </rdfs:Datatype>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aPourStatut"/>
+                <owl:hasValue rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Retarde"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#PorteEmbarquement"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Terminal"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AgentEnregistrement"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#HotesseSteward"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Bagage"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Infrastructure"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#StatutVol"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Ville"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal1"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG_Terminal2"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Cherif"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Agent_Ozturk"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AirFrance"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AlHeure"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Alger"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Algerie"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Annule"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH01"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion_AH02"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Avion_TK01"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_001"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Bagage_002"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet_001"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet_002"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Billet_003"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#CDG"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#France"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#HS_Lounis"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#HS_Yilmaz"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#IST"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ORN"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Oran"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Paris"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Amine"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Manal"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Passager_Melissa"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Benali"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Demir"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Haddad"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Kaya"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Mebarki"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Pilote_Saidi"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Porte_A1"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Porte_B2"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Programme"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Retarde"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Turquie"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1006"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol_AH1020"/>
+            <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Vol_TK654"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Rules
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#v">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#a1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#a2">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#c1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#p">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#c2">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#p1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#p2">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#v1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#v2">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#pl">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#h">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#g">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>Vol national : départ et arrivée dans le même pays</rdfs:comment>
+        <rdfs:label>R1</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aeroportDepart"/>
+                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a1"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aeroportArrivee"/>
+                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a2"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille"/>
+                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a1"/>
+                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c1"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays"/>
+                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c1"/>
+                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#p"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille"/>
+                                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a2"/>
+                                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c2"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays"/>
+                                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c2"/>
+                                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#p"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolNational"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>Vol international : départ et arrivée dans deux pays différents</rdfs:comment>
+        <rdfs:label>R2</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aeroportDepart"/>
+                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a1"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#aeroportArrivee"/>
+                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a2"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille"/>
+                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a1"/>
+                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c1"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays"/>
+                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c1"/>
+                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#p1"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansVille"/>
+                                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#a2"/>
+                                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c2"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#estDansPays"/>
+                                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#c2"/>
+                                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#p2"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                        <rdf:first>
+                                                                            <rdf:Description>
+                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DifferentIndividualsAtom"/>
+                                                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#p1"/>
+                                                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#p2"/>
+                                                                            </rdf:Description>
+                                                                        </rdf:first>
+                                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                                    </rdf:Description>
+                                                                </rdf:rest>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#VolInternational"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>Conflit de pilote : même pilote à la même heure de départ</rdfs:comment>
+        <rdfs:label>R5</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#pilotePar"/>
+                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#pl"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#pilotePar"/>
+                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#pl"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#dateHeureDepart"/>
+                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#h"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#dateHeureDepart"/>
+                                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#h"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DifferentIndividualsAtom"/>
+                                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#enConflitAvec"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>Conflit de porte : même porte à la même heure de départ</rdfs:comment>
+        <rdfs:label>R4</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                <swrl:classPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
+                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#porteAttribuee"/>
+                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#g"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#porteAttribuee"/>
+                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#g"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#dateHeureDepart"/>
+                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#h"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#dateHeureDepart"/>
+                                                                <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                                                                <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#h"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DifferentIndividualsAtom"/>
+                                                                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                                                                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#enConflitAvec"/>
+                        <swrl:argument1 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v1"/>
+                        <swrl:argument2 rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#v2"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

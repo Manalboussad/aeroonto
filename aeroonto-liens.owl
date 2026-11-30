@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#CDG">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Charles_de_Gaulle_Airport"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q46280"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#IST">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Istanbul_Airport"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q3661908"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Turquie">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Turkey"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q43"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Paris">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Paris"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q90"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AirAlgerie">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Air_Algérie"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q406764"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Oran">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Oran"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q131818"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#AirFrance">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Air_France"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q131005"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#TurkishAirlines">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Turkish_Airlines"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q4548"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ORN">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Ahmed_Ben_Bella_Airport"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q637028"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Alger">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Algiers"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q3561"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Istanbul">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Istanbul"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q406"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#Algerie">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Algeria"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q262"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto-liens">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto"/>
+    <rdfs:comment xml:lang="fr">Jeu de liens (linkset) owl:sameAs entre AeroOnto, DBpedia et Wikidata.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#France">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/France"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q142"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://manalboussad.github.io/aeroonto/aeroonto#ALG">
+    <owl:sameAs rdf:resource="http://dbpedia.org/resource/Houari_Boumediene_Airport"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q623452"/>
+  </rdf:Description>
+</rdf:RDF>
