@@ -1,7 +1,7 @@
 # AeroOnto — Ontologie du domaine aéroportuaire
 
-Projet du module **Ontologies et Web Sémantique** (Master 2 SII).
-Auteures : BOUSSAD Manal, MEZIANI Melissa — Encadrante : Mme AIT YAKOUB.
+Projet du module **Ontologies et Web Sémantique** 
+Auteures : BOUSSAD Manal, MEZIANI Melissa 
 
 AeroOnto représente formellement les connaissances du domaine aéroportuaire (vols, aéroports, terminaux,
 portes d'embarquement, compagnies aériennes, avions, passagers, billets, bagages, employés, villes et pays)
