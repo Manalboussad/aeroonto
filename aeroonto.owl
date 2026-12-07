@@ -9,7 +9,8 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:swrl="http://www.w3.org/2003/11/swrl#"
      xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
-     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#">
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+     xmlns:schema="http://schema.org/">
     <owl:Ontology rdf:about="https://manalboussad.github.io/aeroonto/aeroonto">
         <rdfs:comment xml:lang="fr">AeroOnto représente formellement les connaissances du domaine aéroportuaire (vols, aéroports, terminaux, portes d&apos;embarquement, compagnies aériennes, avions, passagers, billets, bagages, employés, villes et pays) afin de permettre l&apos;interrogation, le raisonnement et le partage interopérable de ces données sur le Web sémantique.</rdfs:comment>
         <rdfs:comment>Auteur : BOUSSAD Manal</rdfs:comment>
@@ -808,6 +809,38 @@
 
     <owl:Class rdf:about="http://dbpedia.org/ontology/Country">
         <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Pays"/>
+    </owl:Class>
+    
+
+
+    <!-- http://dbpedia.org/ontology/Person -->
+
+    <owl:Class rdf:about="http://dbpedia.org/ontology/Person">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Personne"/>
+    </owl:Class>
+    
+
+
+    <!-- http://schema.org/Airline -->
+
+    <owl:Class rdf:about="http://schema.org/Airline">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#CompagnieAerienne"/>
+    </owl:Class>
+    
+
+
+    <!-- http://schema.org/Airport -->
+
+    <owl:Class rdf:about="http://schema.org/Airport">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Aeroport"/>
+    </owl:Class>
+    
+
+
+    <!-- http://schema.org/Flight -->
+
+    <owl:Class rdf:about="http://schema.org/Flight">
+        <owl:equivalentClass rdf:resource="https://manalboussad.github.io/aeroonto/aeroonto#Vol"/>
     </owl:Class>
     
 

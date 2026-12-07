@@ -1,0 +1,18 @@
+PREFIX fuseki: <http://jena.apache.org/fuseki#>
+PREFIX ja:     <http://jena.hpl.hp.com/2005/11/Assembler#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Autorise le mot-clé SERVICE (requêtes fédérées vers DBpedia et Wikidata)
+[] rdf:type fuseki:Server ;
+   ja:context [ ja:cxtName "arq:httpServiceAllowed" ; ja:cxtValue "true" ] .
+
+<#service> rdf:type fuseki:Service ;
+    fuseki:name     "aeroonto" ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "sparql" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ] ;
+    fuseki:dataset  <#dataset> .
+
+# Ontologie inférée (HermiT) + liens owl:sameAs
+<#dataset> rdf:type ja:MemoryDataset ;
+    ja:data "aeroonto_infere.owl" ;
+    ja:data "aeroonto-liens.owl" .

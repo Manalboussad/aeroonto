@@ -1,0 +1,155 @@
+# AeroOnto — Partie 2 : requêtes fédérées (comparaison avec DBpedia et Wikidata)
+#
+# Chaque requête répond à un besoin concret d'un aéroport et compare AeroOnto aux sources externes.
+# Elle s'appuie sur :
+#   - les liens owl:sameAs (aeroonto-liens.owl) : nos individus = ressources DBpedia / Wikidata ;
+#   - les owl:equivalentClass ajoutées dans Protégé : Aeroport ≡ dbo:Airport ≡ schema:Airport,
+#     CompagnieAerienne ≡ dbo:Airline ≡ schema:Airline, Ville ≡ dbo:City, Pays ≡ dbo:Country,
+#     Personne ≡ dbo:Person, Vol ≡ schema:Flight ;
+#   - le mot-clé SERVICE, qui envoie une partie de la requête à l'endpoint distant.
+#
+# Utilisation : lancer Fuseki avec aeroonto-config.ttl, ouvrir http://localhost:3030 -> aeroonto -> query,
+# coller les lignes PREFIX ci-dessous puis UNE requête à la fois.
+
+PREFIX aero:   <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo:    <http://dbpedia.org/ontology/>
+PREFIX dbr:    <http://dbpedia.org/resource/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+
+# R1 : bilan de l'alignement — nombre d'instances de chaque classe équivalente, chez nous et dans DBpedia
+# Objectif : voir ce que notre ontologie apporte (DBpedia ne contient aucun vol : schema:Flight = 0)
+#            et ce qu'elle peut aller chercher ailleurs (des milliers d'aéroports et de compagnies).
+SELECT ?classe ?dansNotreOntologie ?dansDBpedia WHERE {
+  {
+    SELECT ?classe (COUNT(DISTINCT ?x) AS ?dansNotreOntologie) WHERE {
+      VALUES ?classe { dbo:Airport dbo:Airline dbo:City dbo:Country dbo:Person schema:Airport schema:Airline schema:Flight }
+      OPTIONAL { ?x a ?classe }
+    } GROUP BY ?classe
+  }
+  SERVICE <https://dbpedia.org/sparql> {
+    SELECT ?classe (COUNT(?y) AS ?dansDBpedia) WHERE {
+      VALUES ?classe { dbo:Airport dbo:Airline dbo:City dbo:Country dbo:Person schema:Airport schema:Airline schema:Flight }
+      OPTIONAL { ?y a ?classe }
+    } GROUP BY ?classe
+  }
+} ORDER BY ?classe
+
+# R2 : fiche comparative de chaque aéroport — notre ontologie / DBpedia / Wikidata
+# Objectif : valider nos liens owl:sameAs (le code OACI doit être identique dans les 3 sources)
+#            et compléter la fiche avec l'altitude (DBpedia) et le trafic annuel (Wikidata).
+SELECT ?code ?ville ?oaciNous ?oaciDBpedia ?oaciWikidata ?verification ?altitude ?passagersAnnuels
+WHERE {
+  {
+    SELECT ?code ?ville ?oaciNous (SAMPLE(?od) AS ?oaciDBpedia) (SAMPLE(?ow) AS ?oaciWikidata)
+           (MAX(?alt) AS ?altitude) (MAX(?pax) AS ?passagersAnnuels)
+    WHERE {
+      ?a a aero:Aeroport ; aero:codeIATA ?code ; aero:codeOACI ?oaciNous ;
+         aero:estDansVille/aero:nomVille ?ville ;
+         owl:sameAs ?dbp , ?wd .
+      FILTER(STRSTARTS(STR(?dbp), "http://dbpedia.org/resource/"))
+      FILTER(STRSTARTS(STR(?wd),  "http://www.wikidata.org/entity/"))
+      SERVICE <https://dbpedia.org/sparql> {
+        ?dbp dbo:icaoLocationIdentifier ?od .
+        OPTIONAL { ?dbp dbo:elevation ?alt }
+      }
+      SERVICE <https://query.wikidata.org/sparql> {
+        ?wd wdt:P239 ?ow .
+        OPTIONAL { ?wd wdt:P3872 ?pax }
+      }
+    } GROUP BY ?code ?ville ?oaciNous
+  }
+  BIND(IF(?oaciNous = ?oaciDBpedia && ?oaciNous = ?oaciWikidata, "identique", "DIFFERENT") AS ?verification)
+} ORDER BY ?code
+
+# R3 : aéroports de dégagement — autres aéroports (DBpedia) dans la ville de destination de chaque vol
+# Objectif : si un vol ne peut pas atterrir à destination, proposer un aéroport de la même ville.
+SELECT ?numeroVol ?destination ?ville (SAMPLE(?nomAlt) AS ?autreAeroport) (SAMPLE(?present) AS ?dansNotreOntologie) WHERE {
+  ?vol aero:numeroVol ?numeroVol ; aero:aeroportArrivee ?arr .
+  ?arr a dbo:Airport ; aero:codeIATA ?destination ; aero:estDansVille ?v .
+  ?v a dbo:City ; aero:nomVille ?ville ; owl:sameAs ?dbVille .
+  FILTER(STRSTARTS(STR(?dbVille), "http://dbpedia.org/resource/"))
+  SERVICE <https://dbpedia.org/sparql> {
+    ?alt a dbo:Airport ; dbo:city ?dbVille ; rdfs:label ?nomAlt .
+    FILTER(LANG(?nomAlt) = "en")
+  }
+  OPTIONAL { ?nous owl:sameAs ?alt }
+  BIND(IF(BOUND(?nous), "oui", "non") AS ?present)
+} GROUP BY ?numeroVol ?destination ?ville ?alt ORDER BY ?numeroVol DESC(?dansNotreOntologie) ?autreAeroport
+
+# R4 : nouvelles destinations nationales — aéroports algériens de DBpedia absents de notre ontologie
+# Objectif : repérer les aéroports du pays que notre réseau ne dessert pas encore.
+SELECT ?aeroportDBpedia (IF(BOUND(?nous), "oui", "non") AS ?dansNotreOntologie) WHERE {
+  {
+    SELECT DISTINCT ?a ?aeroportDBpedia WHERE {
+      SERVICE <https://dbpedia.org/sparql> {
+        ?a a dbo:Airport ; dbo:city/dbo:country dbr:Algeria ; rdfs:label ?aeroportDBpedia .
+        FILTER(LANG(?aeroportDBpedia) = "fr")
+      }
+    }
+  }
+  OPTIONAL { ?nous owl:sameAs ?a }
+} ORDER BY DESC(?dansNotreOntologie) ?aeroportDBpedia
+
+# R5 : compagnies ayant Alger comme hub (Wikidata) — lesquelles opèrent nos vols au départ d'Alger ?
+# Objectif : identifier les compagnies basées à l'aéroport avec lesquelles de nouveaux vols sont possibles.
+SELECT DISTINCT ?compagnieHub ?opereNosVolsDepuisAlger WHERE {
+  aero:ALG owl:sameAs ?wdALG .
+  FILTER(STRSTARTS(STR(?wdALG), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wdC wdt:P113 ?wdALG ; rdfs:label ?compagnieHub .
+    FILTER(LANG(?compagnieHub) = "fr")
+  }
+  OPTIONAL {
+    ?c a dbo:Airline ; owl:sameAs ?wdC .
+    ?vol aero:operePar ?c ; aero:aeroportDepart aero:ALG .
+  }
+  BIND(IF(BOUND(?vol), "oui", "non") AS ?opereNosVolsDepuisAlger)
+} ORDER BY DESC(?opereNosVolsDepuisAlger) ?compagnieHub
+
+# R6 : compagnies algériennes connues de DBpedia — lesquelles avons-nous ?
+# Objectif : trouver des compagnies partenaires potentielles absentes de notre ontologie.
+SELECT ?compagnieDBpedia ?dansNotreOntologie WHERE {
+  {
+    SELECT DISTINCT ?c ?compagnieDBpedia WHERE {
+      SERVICE <https://dbpedia.org/sparql> {
+        ?c a dbo:Airline ; rdfs:label ?compagnieDBpedia ; dbo:headquarter ?siege .
+        ?siege dbo:country dbr:Algeria .
+        FILTER(LANG(?compagnieDBpedia) = "en")
+      }
+    }
+  }
+  OPTIONAL { ?nous a dbo:Airline ; owl:sameAs ?c }
+  BIND(IF(BOUND(?nous), "oui", "non") AS ?dansNotreOntologie)
+} ORDER BY DESC(?dansNotreOntologie) ?compagnieDBpedia
+
+# R7 : potentiel des destinations — nombre de vols chez nous / population de la ville (DBpedia)
+# Objectif : repérer les grandes villes peu desservies pour planifier de nouveaux vols.
+SELECT ?ville ?volsArrivant ?population WHERE {
+  {
+    SELECT ?v ?ville (COUNT(DISTINCT ?vol) AS ?volsArrivant) WHERE {
+      ?v a dbo:City ; aero:nomVille ?ville .
+      OPTIONAL { ?vol aero:aeroportArrivee/aero:estDansVille ?v }
+    } GROUP BY ?v ?ville
+  }
+  ?v owl:sameAs ?dbVille .
+  FILTER(STRSTARTS(STR(?dbVille), "http://dbpedia.org/resource/"))
+  SERVICE <https://dbpedia.org/sparql> { ?dbVille dbo:populationTotal ?population }
+} ORDER BY DESC(?population)
+
+# R8 : informations voyageurs — monnaie et langues officielles du pays d'arrivée de chaque vol (DBpedia)
+# Objectif : informer les passagers avant le départ (données absentes de notre ontologie).
+SELECT ?numeroVol ?paysArrivee
+       (GROUP_CONCAT(DISTINCT ?monnaie; separator=", ") AS ?monnaies)
+       (GROUP_CONCAT(DISTINCT ?langue; separator=", ") AS ?languesOfficielles) WHERE {
+  ?vol aero:numeroVol ?numeroVol ; aero:aeroportArrivee/aero:estDansVille/aero:estDansPays ?p .
+  ?p a dbo:Country ; aero:nomPays ?paysArrivee ; owl:sameAs ?dbPays .
+  FILTER(STRSTARTS(STR(?dbPays), "http://dbpedia.org/resource/"))
+  SERVICE <https://dbpedia.org/sparql> {
+    ?dbPays a dbo:Country .
+    OPTIONAL { ?dbPays dbo:currency/rdfs:label ?monnaie . FILTER(LANG(?monnaie) = "fr") }
+    OPTIONAL { ?dbPays dbo:officialLanguage/rdfs:label ?langue . FILTER(LANG(?langue) = "fr") }
+  }
+} GROUP BY ?numeroVol ?paysArrivee ORDER BY ?numeroVol
