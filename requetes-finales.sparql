@@ -1,0 +1,267 @@
+# AeroOnto — REQUÊTES FINALES (7)
+#   Requêtes 1 à 5 : fédérées — notre ontologie et Wikidata côte à côte (infos en commun),
+#                    grâce aux owl:equivalentClass (Protégé) et aux liens owl:sameAs (aeroonto-liens.owl).
+#   Requêtes 6 et 7 : locales — n'interrogent que notre ontologie (aeroonto_infere.owl).
+#
+# Utilisation : Fuseki lancé avec aeroonto-config.ttl -> http://localhost:3030 -> aeroonto -> query.
+# Coller UNE requête avec ses PREFIX. Si Wikidata répond 429 ou 502, attendre une minute et relancer.
+
+# ===========================================================================================
+# REQUÊTE 1 : AÉROPORTS
+#
+# OBJECTIF :
+#   Vérifier que chaque aéroport de notre ontologie correspond bien au même aéroport dans Wikidata :
+#   on affiche côte à côte le nom, le code IATA, le code OACI, la ville et le pays des deux sources.
+#   Si les valeurs sont identiques, nos liens owl:sameAs sont corrects.
+#
+# Classe alignée : Aeroport ≡ dbo:Airport (owl:equivalentClass dans Protégé)
+# ===========================================================================================
+PREFIX aero:   <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo:    <http://dbpedia.org/ontology/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?aeroport_nous (SAMPLE(?n) AS ?aeroport_wikidata)
+       ?IATA_nous (SAMPLE(?i) AS ?IATA_wikidata)
+       ?OACI_nous (SAMPLE(?o) AS ?OACI_wikidata)
+       ?ville_nous (SAMPLE(?vl) AS ?ville_wikidata)
+       ?pays_nous (SAMPLE(?pl) AS ?pays_wikidata)
+WHERE {
+  ?a a dbo:Airport ; aero:nomAeroport ?aeroport_nous ; aero:codeIATA ?IATA_nous ; aero:codeOACI ?OACI_nous ;
+     aero:estDansVille ?v ; owl:sameAs ?wd .
+  ?v aero:nomVille ?ville_nous ; aero:estDansPays/aero:nomPays ?pays_nous .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd rdfs:label ?n . FILTER(LANG(?n) = "fr")
+    ?wd wdt:P238 ?i ; wdt:P239 ?o .
+    ?wd wdt:P931 ?vw . ?vw rdfs:label ?vl . FILTER(LANG(?vl) = "fr")
+    ?wd wdt:P17 ?pw . ?pw rdfs:label ?pl . FILTER(LANG(?pl) = "fr")
+  }
+} GROUP BY ?aeroport_nous ?IATA_nous ?OACI_nous ?ville_nous ?pays_nous
+ORDER BY ?IATA_nous
+
+
+# ===========================================================================================
+# REQUÊTE 2 : VILLES
+#
+# OBJECTIF :
+#   Vérifier que nos villes correspondent aux mêmes villes dans Wikidata (nom, pays)
+#   et voir les aéroports qui desservent chaque ville : chez nous un seul, dans Wikidata tous
+#   (ex. Paris : CDG chez nous ; CDG, ORY, LBG… dans Wikidata).
+#
+# Classe alignée : Ville ≡ dbo:City (owl:equivalentClass dans Protégé)
+# ===========================================================================================
+PREFIX aero:   <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo:    <http://dbpedia.org/ontology/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?ville_nous (SAMPLE(?n) AS ?ville_wikidata)
+       ?pays_nous (SAMPLE(?pl) AS ?pays_wikidata)
+       ?aeroport_nous (GROUP_CONCAT(DISTINCT ?i; separator=", ") AS ?aeroports_wikidata)
+WHERE {
+  ?v a dbo:City ; aero:nomVille ?ville_nous ; aero:estDansPays/aero:nomPays ?pays_nous ;
+     aero:aPourAeroport/aero:codeIATA ?aeroport_nous ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd rdfs:label ?n ; wdt:P17 ?pw . ?pw rdfs:label ?pl .
+    FILTER(LANG(?n) = "fr" && LANG(?pl) = "fr")
+    ?ap wdt:P931 ?wd ; wdt:P238 ?i .
+  }
+} GROUP BY ?ville_nous ?pays_nous ?aeroport_nous
+ORDER BY ?ville_nous
+
+
+# ===========================================================================================
+# REQUÊTE 3 : VOLS
+#
+# OBJECTIF :
+#   Vérifier les informations de chaque vol avec Wikidata : aéroport de départ, aéroport d'arrivée,
+#   pays de départ, pays d'arrivée et compagnie. Wikidata ne contient pas nos vols :
+#   on compare donc ce qui est relié au vol (aéroports, pays, compagnie) grâce aux liens owl:sameAs.
+#
+# Classe alignée : Vol ≡ schema:Flight (owl:equivalentClass dans Protégé)
+# ===========================================================================================
+PREFIX aero:   <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo:    <http://dbpedia.org/ontology/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?vol ?depart_nous (SAMPLE(?iD) AS ?depart_wikidata) ?arrivee_nous (SAMPLE(?iA) AS ?arrivee_wikidata)
+       ?paysDepart_nous (SAMPLE(?pD) AS ?paysDepart_wikidata) ?paysArrivee_nous (SAMPLE(?pA) AS ?paysArrivee_wikidata)
+       ?compagnie_nous (SAMPLE(?nC) AS ?compagnie_wikidata)
+WHERE {
+  ?v a schema:Flight ; aero:numeroVol ?vol ; aero:aeroportDepart ?d ; aero:aeroportArrivee ?ar ; aero:operePar ?c .
+  ?d  aero:codeIATA ?depart_nous  ; aero:estDansVille/aero:estDansPays/aero:nomPays ?paysDepart_nous  ; owl:sameAs ?wdD .
+  ?ar aero:codeIATA ?arrivee_nous ; aero:estDansVille/aero:estDansPays/aero:nomPays ?paysArrivee_nous ; owl:sameAs ?wdA .
+  ?c  aero:nomCompagnie ?compagnie_nous ; owl:sameAs ?wdC .
+  FILTER(STRSTARTS(STR(?wdD), "http://www.wikidata.org/entity/") && STRSTARTS(STR(?wdA), "http://www.wikidata.org/entity/"))
+  FILTER(STRSTARTS(STR(?wdC), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wdD wdt:P238 ?iD ; wdt:P17 ?wpD . ?wpD rdfs:label ?pD . FILTER(LANG(?pD) = "fr")
+    ?wdA wdt:P238 ?iA ; wdt:P17 ?wpA . ?wpA rdfs:label ?pA . FILTER(LANG(?pA) = "fr")
+    ?wdC rdfs:label ?nC . FILTER(LANG(?nC) = "fr")
+  }
+} GROUP BY ?vol ?depart_nous ?arrivee_nous ?paysDepart_nous ?paysArrivee_nous ?compagnie_nous
+ORDER BY ?vol
+
+
+# ===========================================================================================
+# REQUÊTE 4 : EMPLOYÉS (pilotes, hôtesses/stewards, agents d'enregistrement)
+#
+# OBJECTIF :
+#   Vérifier les informations de chaque employé avec Wikidata : sa nationalité, la compagnie qui l'emploie
+#   et le pays de cette compagnie. Nos employés ne sont pas dans Wikidata : on compare ce qui leur est relié.
+#   Les employés sont trouvés avec « a dbo:Person » grâce à l'équivalence Personne ≡ dbo:Person (HermiT).
+#
+# Classe alignée : Personne ≡ dbo:Person (owl:equivalentClass dans Protégé)
+# ===========================================================================================
+PREFIX aero:   <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo:    <http://dbpedia.org/ontology/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?employe ?fonction ?nationalite_nous (SAMPLE(?nW) AS ?nationalite_wikidata)
+       ?employeur_nous (SAMPLE(?cW) AS ?employeur_wikidata)
+       ?paysEmployeur_nous (SAMPLE(?pW) AS ?paysEmployeur_wikidata)
+WHERE {
+  ?e a dbo:Person ; a ?f ; aero:prenom ?pr ; aero:nom ?no ;
+     aero:nationalite ?n ; aero:employePar ?c .
+  FILTER(?f IN (aero:Pilote, aero:HotesseSteward, aero:AgentEnregistrement))
+  BIND(CONCAT(?pr, " ", ?no) AS ?employe)
+  BIND(STRAFTER(STR(?f), "#") AS ?fonction)
+  ?n aero:nomPays ?nationalite_nous ; owl:sameAs ?wdN .
+  ?c aero:nomCompagnie ?employeur_nous ; owl:sameAs ?wdC ; aero:paysOrigine/aero:nomPays ?paysEmployeur_nous .
+  FILTER(STRSTARTS(STR(?wdN), "http://www.wikidata.org/entity/") && STRSTARTS(STR(?wdC), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wdN rdfs:label ?nW . FILTER(LANG(?nW) = "fr")
+    ?wdC rdfs:label ?cW . FILTER(LANG(?cW) = "fr")
+    ?wdC wdt:P17 ?wpC . ?wpC rdfs:label ?pW . FILTER(LANG(?pW) = "fr")
+  }
+} GROUP BY ?employe ?fonction ?nationalite_nous ?employeur_nous ?paysEmployeur_nous
+ORDER BY ?employeur_nous ?fonction ?employe
+
+
+# ===========================================================================================
+# REQUÊTE 5 : PASSAGERS
+#
+# OBJECTIF :
+#   Vérifier les informations de voyage de chaque passager avec Wikidata : sa nationalité,
+#   la ville, le pays et l'aéroport de sa destination. Les passagers sont trouvés avec
+#   « a dbo:Person ; a aero:Passager » grâce à deux inférences de HermiT (équivalence + classe définie).
+#
+# Classe alignée : Personne ≡ dbo:Person (owl:equivalentClass dans Protégé)
+# ===========================================================================================
+PREFIX aero:   <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo:    <http://dbpedia.org/ontology/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?passager ?nationalite_nous (SAMPLE(?nW) AS ?nationalite_wikidata) ?vol
+       ?villeDestination_nous (SAMPLE(?vW) AS ?villeDestination_wikidata)
+       ?paysDestination_nous (SAMPLE(?pW) AS ?paysDestination_wikidata)
+       ?aeroportDestination_nous (SAMPLE(?aW) AS ?aeroportDestination_wikidata)
+WHERE {
+  ?p a dbo:Person ; a aero:Passager ; aero:prenom ?pr ; aero:nom ?no ;
+     aero:nationalite ?n ; aero:voyageSur ?v .
+  BIND(CONCAT(?pr, " ", ?no) AS ?passager)
+  ?n aero:nomPays ?nationalite_nous ; owl:sameAs ?wdN .
+  ?v aero:numeroVol ?vol ; aero:aeroportArrivee ?a .
+  ?a aero:codeIATA ?aeroportDestination_nous ; owl:sameAs ?wdA ; aero:estDansVille ?vi .
+  ?vi aero:nomVille ?villeDestination_nous ; owl:sameAs ?wdV ; aero:estDansPays ?pd .
+  ?pd aero:nomPays ?paysDestination_nous ; owl:sameAs ?wdP .
+  FILTER(STRSTARTS(STR(?wdN), "http://www.wikidata.org/entity/") && STRSTARTS(STR(?wdA), "http://www.wikidata.org/entity/"))
+  FILTER(STRSTARTS(STR(?wdV), "http://www.wikidata.org/entity/") && STRSTARTS(STR(?wdP), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wdN rdfs:label ?nW . FILTER(LANG(?nW) = "fr")
+    ?wdV rdfs:label ?vW . FILTER(LANG(?vW) = "fr")
+    ?wdP rdfs:label ?pW . FILTER(LANG(?pW) = "fr")
+    ?wdA wdt:P238 ?aW .
+  }
+} GROUP BY ?passager ?nationalite_nous ?vol ?villeDestination_nous ?paysDestination_nous ?aeroportDestination_nous
+ORDER BY ?passager
+
+# ===========================================================================================
+# REQUÊTE 6 : BAGAGE PERDU — toutes les informations du passager concerné (requête locale)
+#
+# OBJECTIF :
+#   Un bagage est retrouvé (ou déclaré perdu) : à partir de son seul numéro d'étiquette,
+#   retrouver son propriétaire (nom, passeport, nationalité), son billet et sa classe, son vol
+#   (compagnie, départ, destination, heure, porte, terminal, statut) et l'agent qui l'a enregistré.
+#   Pour un autre bagage, changer l'étiquette dans VALUES (ex. "TK-783245").
+#
+# Classes parcourues : Bagage -> Passager -> Billet -> Vol -> CompagnieAerienne / Aeroport / PorteEmbarquement / Terminal / StatutVol / AgentEnregistrement
+# ===========================================================================================
+PREFIX aero: <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?etiquette ?poids ?proprietaire ?passeport ?nationalite ?billet ?classe
+       ?vol ?compagnie ?depart ?destination ?heureDepart ?porte ?terminal ?statut
+       ?enregistrePar ?compagnieAgent
+WHERE {
+  VALUES ?etiq { "AH-457812" }
+  ?bg a aero:Bagage ; aero:numeroEtiquette ?etiquette ; aero:poids ?pd .
+  FILTER(STR(?etiquette) = ?etiq)
+  BIND(CONCAT(STR(?pd), " kg") AS ?poids)
+  ?pass aero:possedeBagage ?bg ; aero:prenom ?pr ; aero:nom ?no .
+  BIND(CONCAT(?pr, " ", ?no) AS ?proprietaire)
+  OPTIONAL { ?pass aero:numeroPasseport ?passeport }
+  OPTIONAL { ?pass aero:nationalite/aero:nomPays ?nationalite }
+  ?bg aero:enregistreSur ?v .
+  OPTIONAL { ?pass aero:possedeBillet ?b . ?b aero:concerneVol ?v ; aero:numeroBillet ?billet .
+             OPTIONAL { ?b aero:classeVoyage ?classe } }
+  ?v aero:numeroVol ?vol ; aero:operePar/aero:nomCompagnie ?compagnie ;
+     aero:aeroportDepart/aero:codeIATA ?depart ; aero:aeroportArrivee/aero:codeIATA ?destination ;
+     aero:dateHeureDepart ?dh ; aero:porteAttribuee ?p ; aero:aPourStatut ?s .
+  BIND(SUBSTR(STR(?dh), 12, 5) AS ?heureDepart)
+  ?p aero:numeroPorte ?porte ; aero:estSitueDans ?t . ?t a aero:Terminal ; aero:nomTerminal ?terminal .
+  BIND(STRAFTER(STR(?s), "#") AS ?statut)
+  OPTIONAL { ?bg aero:enregistrePar ?ag . ?ag aero:prenom ?apr ; aero:nom ?ano .
+             BIND(CONCAT(?apr, " ", ?ano) AS ?enregistrePar)
+             OPTIONAL { ?ag aero:employePar/aero:nomCompagnie ?compagnieAgent } }
+}
+
+# ===========================================================================================
+# REQUÊTE 7 : VOLS RETARDÉS — impact et personnes à prévenir (requête locale)
+#
+# OBJECTIF :
+#   Pour chaque vol au statut « Retarde » : calculer la nouvelle heure de départ (heure prévue + retard),
+#   rappeler la porte, le terminal et l'avion, et lister les personnes à prévenir :
+#   les pilotes, les passagers (avec leur nombre) et les bagages enregistrés sur ce vol.
+#
+# Classes parcourues : StatutVol -> Vol -> CompagnieAerienne / Aeroport / Ville / PorteEmbarquement / Terminal / Avion / Pilote / Passager / Bagage
+# ===========================================================================================
+PREFIX aero: <https://manalboussad.github.io/aeroonto/aeroonto#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?vol ?compagnie ?destination ?heurePrevue ?retard ?nouvelleHeure ?porte ?terminal ?avion
+       (GROUP_CONCAT(DISTINCT ?pil; separator=", ") AS ?pilotes)
+       (COUNT(DISTINCT ?pass) AS ?nbPassagers)
+       (GROUP_CONCAT(DISTINCT ?nomPass; separator=", ") AS ?passagersAPrevenir)
+       (GROUP_CONCAT(DISTINCT ?etq; separator=", ") AS ?bagagesConcernes)
+WHERE {
+  ?v aero:aPourStatut aero:Retarde ; aero:numeroVol ?vol ; aero:retardMinutes ?r ;
+     aero:operePar/aero:nomCompagnie ?compagnie ; aero:aeroportArrivee ?a ;
+     aero:dateHeureDepart ?dh ; aero:porteAttribuee ?p ; aero:utiliseAvion/aero:modele ?avion .
+  ?a aero:codeIATA ?iata ; aero:estDansVille/aero:nomVille ?ville .
+  BIND(CONCAT(?ville, " (", ?iata, ")") AS ?destination)
+  BIND(CONCAT(STR(?r), " min") AS ?retard)
+  BIND(SUBSTR(STR(?dh), 12, 5) AS ?heurePrevue)
+  BIND(SUBSTR(STR(xsd:dateTime(?dh) + STRDT(CONCAT("PT", STR(?r), "M"), xsd:dayTimeDuration)), 12, 5) AS ?nouvelleHeure)
+  ?p aero:numeroPorte ?porte ; aero:estSitueDans ?t . ?t a aero:Terminal ; aero:nomTerminal ?terminal .
+  OPTIONAL { ?v aero:pilotePar ?pl . ?pl aero:prenom ?pp ; aero:nom ?pn . BIND(CONCAT(?pp, " ", ?pn) AS ?pil) }
+  OPTIONAL { ?pass aero:voyageSur ?v ; aero:prenom ?xp ; aero:nom ?xn .
+             BIND(CONCAT(?xp, " ", ?xn) AS ?nomPass)
+             OPTIONAL { ?pass aero:possedeBagage ?bg . ?bg aero:enregistreSur ?v ; aero:numeroEtiquette ?etq } }
+} GROUP BY ?vol ?compagnie ?destination ?heurePrevue ?retard ?nouvelleHeure ?porte ?terminal ?avion
+ORDER BY ?vol
